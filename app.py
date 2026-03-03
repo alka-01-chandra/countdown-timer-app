@@ -5,7 +5,8 @@ import time
 import math
 import os
 
-app = Flask(__name__, static_folder='public')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+   app = Flask(__name__, static_folder=os.path.join(BASE_DIR, 'public'))
 
 # ─────────────────────────────────────────────
 #  Helpers
@@ -99,7 +100,7 @@ def make_frame(remaining_ms, bg_color, digit_color, label_color, box_color, widt
 
 @app.route('/')
 def index():
-    return send_from_directory('public', 'index.html')
+    return send_from_directory(os.path.join(BASE_DIR, 'public'), 'index.html')
 
 
 @app.route('/timer.gif')
